@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.hypothesis/
+.pytest_cache/
+
+# Environment / secrets
+.env
+.env.local
+.env.*
+!.env.example
+
+# Logs
+*.log
+*.stdout.log
+*.stderr.log
+
+# Recordings / media
+backend/recordings/
+*.wav
+
+# Archives
+*.tar.gz
+*.zip
+
+# Binary / Office docs
+*.docx
+~$*
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# TypeScript generated
+*.tsbuildinfo
+next-env.d.ts
+
+# DB backups (may contain sensitive data)
+backend/scripts/*.sql
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

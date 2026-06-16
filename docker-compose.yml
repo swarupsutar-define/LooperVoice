@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: loopervoice
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      # Override DATABASE_URL to use the db service instead of localhost
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/loopervoice
+    ports:
+      - "8000:8000"
+    volumes:
+      - recordings:/app/recordings
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # API_BASE_URL is used by next.config.ts rewrites — must be a build arg
+        # because Next.js compiles rewrites into its routing manifest at build time
+        API_BASE_URL: http://backend:8000
+        # NEXT_PUBLIC_* vars are baked into the browser JS bundle at build time
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+        NEXT_PUBLIC_APP_ENV: production
+        # Set your ngrok/tunnel URL here if using WebRTC test features
+        # NEXT_PUBLIC_BOT_SERVER_URL: https://your-ngrok-url.ngrok-free.dev
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  recordings:

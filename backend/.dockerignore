@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.log
+recordings/
+.git/
+tests/
+aidlc-docs/
+.aidlc-rule-details/
+scripts/

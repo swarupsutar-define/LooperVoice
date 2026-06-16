@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clubcaddie.com/schemas/facility-config.schema.json",
+  "title": "FacilityConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tenant_id",
+    "facility_id",
+    "facility_name",
+    "timezone",
+    "agent_profile",
+    "voice_profile",
+    "knowledge",
+    "live_connectors",
+    "recording_policy",
+    "retention_policy"
+  ],
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "facility_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "facility_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facility_code": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agent_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "display_name",
+        "language_code",
+        "system_prompt",
+        "greeting_prompt",
+        "allow_admin_prompt_edits"
+      ],
+      "properties": {
+        "display_name": { "type": "string" },
+        "language_code": { "type": "string" },
+        "system_prompt": { "type": "string" },
+        "greeting_prompt": { "type": "string" },
+        "allow_admin_prompt_edits": { "type": "boolean" },
+        "pronunciation_notes": { "type": "array", "items": { "type": "string" } },
+        "persona_transition_mode": {
+          "type": "string",
+          "enum": [
+            "sticky_operator_persona",
+            "switch_on_facility_resolution"
+          ]
+        }
+      }
+    },
+    "voice_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "voice_id"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": ["cartesia"]
+        },
+        "voice_id": { "type": "string", "minLength": 1 },
+        "style": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "knowledge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "default_scope",
+        "citation_required_for_policy_answers"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": ["lightrag"]
+        },
+        "default_scope": {
+          "type": "string",
+          "enum": ["facility", "tenant", "global"]
+        },
+        "citation_required_for_policy_answers": {
+          "type": "boolean"
+        },
+        "source_ids": {
+          "type": "array",
+          "items": { "type": "string", "format": "uuid" }
+        }
+      }
+    },
+    "live_connectors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["booking", "pricing", "facility_status"],
+      "properties": {
+        "booking": {
+          "$ref": "#/$defs/liveConnector"
+        },
+        "pricing": {
+          "$ref": "#/$defs/liveConnector"
+        },
+        "facility_status": {
+          "$ref": "#/$defs/liveConnector"
+        },
+        "refund": {
+          "$ref": "#/$defs/liveConnector"
+        }
+      }
+    },
+    "recording_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recording_enabled", "transcript_enabled"],
+      "properties": {
+        "recording_enabled": { "type": "boolean" },
+        "transcript_enabled": { "type": "boolean" },
+        "redaction_enabled": { "type": "boolean" },
+        "export_enabled": { "type": "boolean" }
+      }
+    },
+    "retention_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recording_retention_days",
+        "transcript_retention_days",
+        "audit_retention_days"
+      ],
+      "properties": {
+        "recording_retention_days": { "type": "integer", "minimum": 1 },
+        "transcript_retention_days": { "type": "integer", "minimum": 1 },
+        "audit_retention_days": { "type": "integer", "minimum": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "liveConnector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider_name", "enabled"],
+      "properties": {
+        "provider_name": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "timeout_seconds": { "type": "integer", "minimum": 1 },
+        "settings": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

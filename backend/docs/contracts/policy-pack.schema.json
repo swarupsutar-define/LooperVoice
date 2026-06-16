@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clubcaddie.com/schemas/policy-pack.schema.json",
+  "title": "PolicyPack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tenant_id",
+    "facility_id",
+    "version",
+    "capabilities",
+    "constraints",
+    "refund_policy",
+    "routing"
+  ],
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "facility_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mode": {
+      "type": "string",
+      "default": "standard"
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "can_answer_informational_questions",
+        "can_book",
+        "can_modify",
+        "can_cancel",
+        "can_check_booking_by_phone",
+        "can_quote_pricing",
+        "can_queue_refund",
+        "can_auto_refund",
+        "can_transfer",
+        "can_take_voicemail"
+      ],
+      "properties": {
+        "can_answer_informational_questions": { "type": "boolean" },
+        "can_book": { "type": "boolean" },
+        "can_modify": { "type": "boolean" },
+        "can_cancel": { "type": "boolean" },
+        "can_check_booking_by_phone": { "type": "boolean" },
+        "can_quote_pricing": { "type": "boolean" },
+        "can_queue_refund": { "type": "boolean" },
+        "can_auto_refund": { "type": "boolean" },
+        "can_transfer": { "type": "boolean" },
+        "can_take_voicemail": { "type": "boolean" },
+        "can_collect_callback_request": { "type": "boolean" }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "booking_window_days": { "type": "integer", "minimum": 0 },
+        "same_day_modification_cutoff_minutes": { "type": "integer", "minimum": 0 },
+        "cancellation_cutoff_hours": { "type": "integer", "minimum": 0 },
+        "max_party_size": { "type": "integer", "minimum": 1 },
+        "price_quote_ttl_seconds": { "type": "integer", "minimum": 0 },
+        "requires_verbal_confirmation_for_modify": { "type": "boolean", "default": true },
+        "requires_verbal_confirmation_for_cancel": { "type": "boolean", "default": true }
+      }
+    },
+    "refund_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "ladder"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["disabled", "queue_only", "auto_only", "queue_or_auto"]
+        },
+        "ladder": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["hours_before", "refund_percent"],
+            "properties": {
+              "hours_before": { "type": "integer", "minimum": 0 },
+              "refund_percent": { "type": "number", "minimum": 0, "maximum": 100 }
+            }
+          }
+        }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["after_hours_default"],
+      "properties": {
+        "after_hours_default": {
+          "type": "string",
+          "enum": ["voice_agent", "transfer", "voicemail", "callback_queue"]
+        },
+        "extension_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["extension", "label", "after_hours_action"],
+            "properties": {
+              "extension": { "type": "string" },
+              "label": { "type": "string" },
+              "staffed_hours": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "after_hours_action": {
+                "type": "string",
+                "enum": ["voice_agent", "transfer", "voicemail", "callback_queue"]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

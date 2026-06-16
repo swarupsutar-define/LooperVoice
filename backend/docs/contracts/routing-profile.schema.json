@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clubcaddie.com/schemas/routing-profile.schema.json",
+  "title": "RoutingProfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tenant_id",
+    "routing_mode",
+    "version",
+    "entrypoint",
+    "resolution"
+  ],
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "facility_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "operator_group_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "routing_mode": {
+      "type": "string",
+      "enum": ["facility", "operator_group"]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "entrypoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phone_number", "provider"],
+      "properties": {
+        "phone_number": { "type": "string" },
+        "provider": {
+          "type": "string",
+          "enum": ["telnyx", "daily", "twilio"]
+        },
+        "forwarded_number": { "type": "boolean" },
+        "region": { "type": "string" }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy"],
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "direct_facility",
+            "caller_history_then_prompt",
+            "spoken_facility_selection",
+            "dtmf_facility_selection"
+          ]
+        },
+        "allowed_facility_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "fallback_action": {
+          "type": "string",
+          "enum": ["voice_agent", "transfer", "voicemail", "callback_queue"]
+        }
+      }
+    },
+    "operator_behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "persona_mode": {
+          "type": "string",
+          "enum": ["sticky_operator_persona", "switch_on_facility_resolution"]
+        },
+        "max_resolution_turns": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "routing_mode": { "const": "facility" } }
+      },
+      "then": {
+        "required": ["facility_id"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "routing_mode": { "const": "operator_group" } }
+      },
+      "then": {
+        "required": ["operator_group_id"]
+      }
+    }
+  ]
+}
