@@ -1,0 +1,63 @@
+docker-compose.local.yml
+  s_b8a914863377fd::t_9de74acf98d2bd 1-8
+.gitignore
+  s_34d6996e828a8c::t_03d2a7698674fb 46
+  s_34d6996e828a8c::t_96353f8255f1e9 10-11,15-17,24,26,28-33,36-45
+  s_34d6996e828a8c::t_1f13ac608d7a5d 25
+frontend/Dockerfile
+  s_b8a914863377fd::t_0dad4c1d8c821b 17
+  s_b8a914863377fd::t_d43c82ac0a6f59 18
+  s_b8a914863377fd::t_98482e735c0ebe 1-9,13-15,19-32
+  s_b8a914863377fd::t_24d8d355cf7dec 10,16
+  s_b8a914863377fd::t_c348904276ba30 11
+  s_b8a914863377fd::t_8476e22c3e7cf2 12
+frontend/app/page.tsx
+  s_b8a914863377fd::t_e6c130bf04cfab 1-4
+frontend/app/login/page.tsx
+  s_b8a914863377fd::t_b25ee376e0e95c 43
+  s_b8a914863377fd::t_c7b4fadc07c514 16
+  s_b8a914863377fd::t_3672b4130952f2 27
+frontend/.dockerignore
+  s_b8a914863377fd::t_97ceaac4b8ef58 1-6
+docker-compose.prod.yml
+  s_b8a914863377fd::t_4a75911108a4d6 1-11,13,15-16
+  s_b8a914863377fd::t_8dcde6f9488778 12,14
+docker-compose.yml
+  s_34d6996e828a8c::t_a6cf135ea5b260 19,23
+  s_b8a914863377fd::t_70d42a0d66202c 1-18,20-22,24-26,29-39,45-47,50-56
+  s_b8a914863377fd::t_6cb8819760e916 40-41,43
+  h_c3dc0f84991278 28,42,44,49
+  s_34d6996e828a8c::t_744fe9818cdf6a 48
+  s_34d6996e828a8c::t_f5a1e34ecaa314 27
+frontend/lib/fetcher.ts
+  s_b8a914863377fd::t_708b3c2c492038 5-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "949fa9dfb2e9eb707d14c90dd451c5c55b96744a",
+  "prompts": {},
+  "humans": {
+    "h_c3dc0f84991278": {
+      "author": "Swarup Sutar <swarup.sutar@definelabs.com>"
+    }
+  },
+  "sessions": {
+    "s_34d6996e828a8c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90e64f86-72be-48a2-8e6b-7354ab54060c",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "Swarup Sutar <swarup.sutar@definelabs.com>"
+    },
+    "s_b8a914863377fd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e40e8bb6-4a36-40e2-a653-b54115f0ab83",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "Swarup Sutar <swarup.sutar@definelabs.com>"
+    }
+  }
+}
