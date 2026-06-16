@@ -1,0 +1,19 @@
+backend/docs/LOOPERVOICE_ARCHITECTURE.md
+  s_34d6996e828a8c::t_4c5b7c97dd1dfc 451-460
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "3b9d1dbfbe92d5af590ea2a7a458c371a1073301",
+  "prompts": {},
+  "sessions": {
+    "s_34d6996e828a8c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90e64f86-72be-48a2-8e6b-7354ab54060c",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "Swarup Sutar <swarup.sutar@definelabs.com>"
+    }
+  }
+}
